@@ -1,15 +1,31 @@
-# StarStats code owners.
+# Who must be asked to review a change.
 #
-# Solo-maintained for now: every file requires review from @ntatschner.
-# As the project grows, append more specific patterns ABOVE the catch-all
-# (later patterns win in CODEOWNERS, so the wildcard stays last). For
-# example, when a frontend co-maintainer joins:
-#
-#   apps/web/**             @ntatschner @web-co-maintainer
-#   apps/tray-ui/**         @ntatschner @ui-co-maintainer
-#   crates/starstats-core/  @ntatschner @parser-reviewer
-#   *                       @ntatschner
-#
-# See https://docs.github.com/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+# The last matching line wins, so the catch-all comes first and the
+# sensitive paths follow it. Add a co-maintainer's area straight after the
+# catch-all, above the sensitive paths, so it can't override them.
 
 * @ntatschner
+
+# CI, releases and review rules
+/.github/ @ntatschner
+
+# Release scripts, version bumps and the updater's channel files
+/scripts/ @ntatschner
+/release-manifests/ @ntatschner
+
+# Infrastructure and database access
+/infra/ @ntatschner
+
+# Dependencies and toolchain
+/.cargo/ @ntatschner
+/Cargo.toml @ntatschner
+/Cargo.lock @ntatschner
+/rust-toolchain.toml @ntatschner
+/package.json @ntatschner
+/pnpm-lock.yaml @ntatschner
+/pnpm-workspace.yaml @ntatschner
+
+# Policy
+/SECURITY.md @ntatschner
+/EAC-SAFETY.md @ntatschner
+/LICENSE @ntatschner
